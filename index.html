@@ -3,190 +3,1152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Image & Screenshot Analyzer - Pasar Modal</title>
+    <title>FinoraTech Equity Research Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
-            --border: #334155;
-            --success: #10b981;
+            --bg-base: #090a0f;
+            --bg-panel: #11131a;
+            --bg-elevated: #181b24;
+            --bg-input: #0d0f14;
+            --border-subtle: #232734;
+            --border-focus: #3b82f6;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --emerald: #10b981;
+            --emerald-bg: rgba(16, 185, 129, 0.12);
+            --amber: #f59e0b;
+            --amber-bg: rgba(245, 158, 11, 0.12);
+            --rose: #f43f5e;
+            --rose-bg: rgba(244, 63, 94, 0.12);
         }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.6; }
-        .container { max-width: 900px; margin: 0 auto; }
-        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-        p.subtitle { color: var(--muted); margin-top: 0; margin-bottom: 1.5rem; font-size: 0.95rem; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
-        input[type="password"], input[type="text"], textarea, select {
-            width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-            border-radius: 6px; padding: 10px; font-size: 0.9rem; margin-bottom: 15px;
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        .upload-area {
-            border: 2px dashed var(--border); border-radius: 8px; padding: 30px; text-align: center;
-            cursor: pointer; transition: border-color 0.2s; margin-bottom: 15px;
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-        .upload-area:hover { border-color: var(--accent); }
-        #preview { max-width: 100%; max-height: 300px; border-radius: 6px; display: none; margin: 10px auto 0; }
-        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
-        button {
-            background: var(--accent); color: white; border: none; padding: 10px 16px;
-            border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
         }
-        button:hover { background: var(--accent-hover); }
-        button.secondary { background: var(--border); }
-        button.secondary:hover { background: #475569; }
-        #output {
-            background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
-            padding: 15px; white-space: pre-wrap; font-size: 0.9rem; min-height: 150px;
+
+        /* Top Institutional Navbar */
+        .topbar {
+            background-color: var(--bg-panel);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
-        .badge { background: #1e3a8a; color: #93c5fd; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #2563eb, #10b981);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Main Container */
+        .workspace {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 1024px) {
+            .workspace {
+                grid-template-columns: 440px 1fr;
+                align-items: start;
+            }
+        }
+
+        /* Panels */
+        .panel {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .panel-header {
+            background-color: var(--bg-elevated);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+        }
+
+        .panel-body {
+            padding: 16px;
+        }
+
+        /* Image Viewport */
+        .dropzone {
+            border: 1px dashed var(--border-subtle);
+            background-color: var(--bg-input);
+            border-radius: 6px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .dropzone:hover {
+            border-color: var(--border-focus);
+            background-color: rgba(37, 99, 235, 0.04);
+        }
+
+        .dropzone-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .dropzone-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        #chartViewer {
+            display: none;
+            margin-top: 12px;
+        }
+
+        .viewer-frame {
+            width: 100%;
+            max-height: 380px;
+            overflow: auto;
+            background: #050608;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+        }
+
+        #previewImg {
+            max-width: 100%;
+            display: block;
+            transform-origin: top left;
+            transition: transform 0.15s ease-out;
+        }
+
+        .viewer-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        /* Form Elements */
+        .section-divider {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin: 16px 0 10px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-divider:first-child {
+            margin-top: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 540px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .field {
+            margin-bottom: 10px;
+        }
+
+        .field label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .field label span.unit {
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-family: 'JetBrains Mono', monospace;
+            transition: border-color 0.15s;
+        }
+
+        input[type="text"] {
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--border-focus);
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--accent-blue);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 14px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 11.5px;
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 11px;
+            font-size: 13.5px;
+            margin-top: 8px;
+        }
+
+        /* Executive Dashboard Output */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .kpi-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .kpi-card {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .kpi-value {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .kpi-sub {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Analysis Split: Radar + Verdict */
+        .analysis-top {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 680px) {
+            .analysis-top {
+                grid-template-columns: 240px 1fr;
+            }
+        }
+
+        .radar-box {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .verdict-panel {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .rating-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+
+        .verdict-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .trade-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .level-item span {
+            display: block;
+            font-size: 10.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .level-item strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+
+        /* Financial Data Table */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+
+        th {
+            background-color: var(--bg-elevated);
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.015);
+        }
+
+        .pill {
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pill-green { background: var(--emerald-bg); color: var(--emerald); }
+        .pill-amber { background: var(--amber-bg); color: var(--amber); }
+        .pill-rose { background: var(--rose-bg); color: var(--rose); }
+        .pill-neutral { background: rgba(156, 163, 175, 0.12); color: var(--text-secondary); }
+
+        .notes-box {
+            margin-top: 16px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .notes-box ul {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .notes-box li {
+            margin-bottom: 5px;
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>📊 AI Image & Screenshot Analyzer</h1>
-    <p class="subtitle">Analisis otomatis laporan keuangan, rasio fundamental, candlestick, indikator teknikal, & order book.</p>
+<nav class="topbar">
+    <div class="brand">
+        <div class="brand-mark">FT</div>
+        <div>
+            <div class="brand-title">FINORATECH EQUITY TERMINAL</div>
+            <div class="brand-sub">Fundamental & Technical Quantitative Workstation</div>
+        </div>
+    </div>
+    <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" onclick="loadSampleData()">Muat Contoh Emiten</button>
+        <button class="btn btn-outline btn-sm" onclick="resetTerminal()">Reset</button>
+    </div>
+</nav>
 
-    <div class="card">
-        <label for="apiKey">Gemini API Key <span class="badge">Opsional - Untuk Analisis Langsung di Web</span></label>
-        <input type="password" id="apiKey" placeholder="Masukkan Gemini API Key Anda (disimpan lokal di browser)..." />
+<main class="workspace">
+    <!-- LEFT COLUMN: SCREENSHOT VIEWER & TECHNICAL INPUT -->
+    <div>
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Chart & Financial Statement Viewer</span>
+                <span style="font-size: 11px; color: var(--text-muted);">Zoomable Reference</span>
+            </div>
+            <div class="panel-body">
+                <div class="dropzone" onclick="document.getElementById('fileInput').click()">
+                    <div class="dropzone-text">Unggah Screenshot Chart / Key Stats / Order Book</div>
+                    <div class="dropzone-hint">Mendukung PNG, JPG, WEBP — Diproses 100% lokal di perangkat</div>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                </div>
 
-        <label>1. Unggah Screenshot / Gambar Pasar Modal</label>
-        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-            <p style="margin:0; color: var(--muted);">Klik untuk memilih gambar (Laporan Keuangan, Stockbit, Chart, Order Book, dll.)</p>
-            <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="previewImage(event)" />
-            <img id="preview" alt="Preview Gambar" />
+                <div id="chartViewer">
+                    <div class="viewer-frame">
+                        <img id="previewImg" alt="Chart Reference">
+                    </div>
+                    <div class="viewer-toolbar">
+                        <span id="fileNameLabel" style="font-size: 11px; color: var(--text-muted);">chart.png</span>
+                        <div style="display: flex; gap: 4px;">
+                            <button class="btn btn-outline btn-sm" onclick="adjustZoom(0.25)">+ Zoom</button>
+                            <button class="btn btn-outline btn-sm" onclick="adjustZoom(-0.25)">- Zoom</button>
+                            <button class="btn btn-outline btn-sm" onclick="resetZoom()">100%</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <label for="notes">2. Catatan Tambahan / Konteks Emiten (Opsional)</label>
-        <input type="text" id="notes" placeholder="Contoh: Saham BBCA timeframe daily, cek area akumulasi..." />
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Parameter Teknikal & Level Harga</span>
+            </div>
+            <div class="panel-body">
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Kode Emiten <span class="unit">IDX</span></label>
+                        <input type="text" id="ticker" placeholder="Contoh: BBCA">
+                    </div>
+                    <div class="field">
+                        <label>Periode Laporan <span class="unit">FY/Q</span></label>
+                        <input type="text" id="period" placeholder="Contoh: Q3 2026">
+                    </div>
+                </div>
 
-        <div class="btn-group">
-            <button onclick="analyzeWithGemini()">🚀 Analisis Langsung (via API)</button>
-            <button class="secondary" onclick="copyPrompt()">📋 Salin System Prompt ke Clipboard</button>
+                <div class="grid-3">
+                    <div class="field">
+                        <label>Harga Terkini <span class="unit">Rp</span></label>
+                        <input type="number" id="price" placeholder="9500">
+                    </div>
+                    <div class="field">
+                        <label>Support <span class="unit">Rp</span></label>
+                        <input type="number" id="support" placeholder="9150">
+                    </div>
+                    <div class="field">
+                        <label>Resistance <span class="unit">Rp</span></label>
+                        <input type="number" id="resistance" placeholder="10200">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label>RSI (14) <span class="unit">0-100</span></label>
+                        <input type="number" step="0.1" id="rsi" placeholder="42.5">
+                    </div>
+                    <div class="field">
+                        <label>Posisi Moving Average</label>
+                        <select id="maStatus">
+                            <option value="-">- Tidak Diisi -</option>
+                            <option value="Above MA20 & MA50">Di atas MA20 & MA50 (Uptrend)</option>
+                            <option value="Above MA20">Menembus ke atas MA20 (Rebound)</option>
+                            <option value="Below MA20">Di bawah MA20 (Koreksi Jangka Pendek)</option>
+                            <option value="Below MA20 & MA50">Di bawah MA20 & MA50 (Downtrend)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Sinyal MACD</label>
+                        <select id="macd">
+                            <option value="-">- Tidak Diisi -</option>
+                            <option value="Golden Cross">Golden Cross</option>
+                            <option value="Bullish Momentum">Positif / Di atas Garis 0</option>
+                            <option value="Death Cross">Death Cross</option>
+                            <option value="Bearish Momentum">Negatif / Di bawah Garis 0</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Pola Candlestick & Volume</label>
+                        <select id="candle">
+                            <option value="-">- Tidak Diisi -</option>
+                            <option value="Bullish Engulfing / Hammer + Vol">Bullish Reversal + Volume Tinggi</option>
+                            <option value="Marubozu Hijau">Bullish Continuation (Marubozu)</option>
+                            <option value="Doji / Konsolidasi">Sideways / Volume Rendah</option>
+                            <option value="Bearish Engulfing / Shooting Star">Bearish Reversal / Distribusi</option>
+                            <option value="Breakdown Support">Breakdown Support + Volume Tinggi</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="card">
-        <label>Hasil Analisis AI:</label>
-        <div id="output">Hasil analisis akan muncul di sini setelah gambar diunggah dan diproses...</div>
+    <!-- RIGHT COLUMN: FUNDAMENTAL INPUT & EXECUTIVE OUTPUT -->
+    <div>
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Input Rasio Fundamental Lengkap</span>
+                <span style="font-size: 11px; color: var(--text-muted);">Kosongkan jika tidak tersedia</span>
+            </div>
+            <div class="panel-body">
+                <div class="section-divider">Kapitalisasi & Valuasi</div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label>Market Cap <span class="unit">Triliun Rp</span></label>
+                        <input type="number" step="0.01" id="mcap" placeholder="Contoh: 120.5">
+                    </div>
+                    <div class="field">
+                        <label>PER (TTM) <span class="unit">x</span></label>
+                        <input type="number" step="0.01" id="per" placeholder="Contoh: 11.4">
+                    </div>
+                    <div class="field">
+                        <label>PBV <span class="unit">x</span></label>
+                        <input type="number" step="0.01" id="pbv" placeholder="Contoh: 1.45">
+                    </div>
+                </div>
+
+                <div class="section-divider">Profitabilitas & Margin</div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label>ROA <span class="unit">%</span></label>
+                        <input type="number" step="0.01" id="roa" placeholder="Contoh: 8.2">
+                    </div>
+                    <div class="field">
+                        <label>ROE <span class="unit">%</span></label>
+                        <input type="number" step="0.01" id="roe" placeholder="Contoh: 16.5">
+                    </div>
+                    <div class="field">
+                        <label>Net Profit Margin <span class="unit">%</span></label>
+                        <input type="number" step="0.01" id="npm" placeholder="Contoh: 14.8">
+                    </div>
+                </div>
+
+                <div class="section-divider">Solvabilitas, Likuiditas & Dividen</div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label>DER (Utang/Modal) <span class="unit">x</span></label>
+                        <input type="number" step="0.01" id="der" placeholder="Contoh: 0.55">
+                    </div>
+                    <div class="field">
+                        <label>Current Ratio <span class="unit">x</span></label>
+                        <input type="number" step="0.01" id="cr" placeholder="Contoh: 1.85">
+                    </div>
+                    <div class="field">
+                        <label>Dividend Yield <span class="unit">%</span></label>
+                        <input type="number" step="0.01" id="dy" placeholder="Contoh: 4.5">
+                    </div>
+                </div>
+
+                <button class="btn btn-block" onclick="runQuantitativeAnalysis()">JALANKAN ANALISIS KUANTITATIF & VALUASI</button>
+            </div>
+        </div>
+
+        <!-- EXECUTIVE OUTPUT REPORT -->
+        <div class="panel" id="reportPanel" style="display: none;">
+            <div class="panel-header">
+                <span class="panel-title" id="reportHeaderTitle">EQUITY RESEARCH REPORT</span>
+                <button class="btn btn-outline btn-sm" onclick="copyExecutiveSummary()">Salin Laporan</button>
+            </div>
+            <div class="panel-body">
+                <!-- KPI Strip -->
+                <div class="kpi-strip" id="kpiStrip"></div>
+
+                <!-- Radar + Verdict -->
+                <div class="analysis-top">
+                    <div class="radar-box">
+                        <canvas id="radarCanvas" width="210" height="210"></canvas>
+                        <div style="font-size: 10.5px; color: var(--text-muted); margin-top: 4px;">5-Pillar Quantitative Score</div>
+                    </div>
+                    <div class="verdict-panel" id="verdictPanel"></div>
+                </div>
+
+                <!-- Detailed Breakdown Table -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Metrik / Indikator</th>
+                                <th>Aktual</th>
+                                <th>Status</th>
+                                <th>Interpretasi Analis</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metricsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Quantitative Notes -->
+                <div class="notes-box" id="quantNotes"></div>
+            </div>
+        </div>
     </div>
-</div>
+</main>
 
 <script>
-const SYSTEM_PROMPT = `F. AI IMAGE & SCREENSHOT ANALYZER
-Analisis gambar/screenshot pasar modal yang diunggah pengguna (laporan keuangan, rasio Stockbit, tabel ROA/ROE/PBV/PER/DER, candlestick, RSI/MACD, order book, broker summary, volume, laporan tahunan, atau portofolio).
+    let zoomLevel = 1;
+    let exportReportText = "";
 
-ATURAN & LANGKAH WAJIB:
-1. PEMBACAAN GAMBAR OTOMATIS:
-- Identifikasi seluruh angka terlihat, nama indikator, periode laporan, satuan angka (rupiah, juta, miliar, triliun), harga saham, dan indikator teknikal.
-- Ekstrak data ke dalam tabel & hitung rasio yang bisa dihitung.
-- Jika angka tidak terbaca: Jangan menebak. Tandai sebagai DATA TIDAK TERBACA dan minta screenshot lebih jelas.
-
-2. ANALISIS CANDLESTICK & TEKNIKAL (Jika tersedia):
-- Kenali pola: Bullish/Bearish Engulfing, Hammer, Shooting Star, Doji, Morning/Evening Star, Piercing Line, Dark Cloud Cover, Marubozu.
-- Evaluasi: Arah tren, pola candle terakhir, kekuatan buyer/seller, volume, support & resistance, potensi reversal/breakout/breakdown. Jangan nyatakan pola sebagai sinyal pasti.
-- Baca indikator: RSI, MACD, MA20, MA50, MA200, Bollinger Bands, Stochastic, Volume, VWAP.
-
-3. ANALISIS ORDER BOOK (Jika tersedia):
-- Identifikasi antrean bid & offer, hitung perbandingan volume bid vs offer jika lengkap, area demand/supply, serta tekanan beli/jual (bukan jaminan arah harga).
-
-4. TABEL HASIL ANALISIS GAMBAR (Wajib tampilkan, isi "-" jika tidak tersedia):
-| Indikator | Hasil pembacaan | Penilaian |
-|---|---|---|
-| ROA | ... | ... |
-| ROE | ... | ... |
-| PBV | ... | ... |
-| PER | ... | ... |
-| DER | ... | ... |
-| RSI | ... | ... |
-| MACD | ... | ... |
-
-5. KESIMPULAN AI:
-Gabungkan fundamental & teknikal: Fundamental perusahaan, Kewajaran harga saham, Kualitas laporan keuangan, Kondisi candlestick, Area support, Area resistance, Area akumulasi potensial, Target harga berdasarkan skenario, Batas risiko, dan Kesimpulan akhir: BUY / ACCUMULATE / HOLD / WAIT / AVOID.
-
-6. ATURAN KETAT:
-Jangan mengarang angka, bedakan data aktual vs perhitungan, sebutkan periode data, jangan pakai harga lama sebagai harga terkini, jelaskan istilah teknikal dengan bahasa Indonesia sederhana.`;
-
-let base64Image = "";
-let mimeType = "";
-
-// Muat API key jika tersimpan di localStorage
-window.onload = () => {
-    const savedKey = localStorage.getItem("gemini_api_key");
-    if (savedKey) document.getElementById("apiKey").value = savedKey;
-};
-
-function previewImage(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    mimeType = file.type;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const preview = document.getElementById("preview");
-        preview.src = e.target.result;
-        preview.style.display = "block";
-        base64Image = e.target.result.split(",")[1];
-    };
-    reader.readAsDataURL(file);
-}
-
-function copyPrompt() {
-    const notes = document.getElementById("notes").value;
-    const fullText = SYSTEM_PROMPT + (notes ? `\n\nCatatan Pengguna: ${notes}` : "");
-    navigator.clipboard.writeText(fullText);
-    alert("System Prompt berhasil disalin! Silakan tempel bersama gambar Anda di chat AI.");
-}
-
-async function analyzeWithGemini() {
-    const apiKey = document.getElementById("apiKey").value.trim();
-    const notes = document.getElementById("notes").value.trim();
-    const outputDiv = document.getElementById("output");
-
-    if (!apiKey) {
-        alert("Masukkan Gemini API Key terlebih dahulu, atau gunakan tombol 'Salin System Prompt' untuk dipakai secara manual.");
-        return;
-    }
-    if (!base64Image) {
-        alert("Silakan unggah gambar/screenshot terlebih dahulu.");
-        return;
+    function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById("previewImg").src = e.target.result;
+            document.getElementById("fileNameLabel").innerText = file.name;
+            document.getElementById("chartViewer").style.display = "block";
+            resetZoom();
+        };
+        reader.readAsDataURL(file);
     }
 
-    localStorage.setItem("gemini_api_key", apiKey);
-    outputDiv.innerText = "Sedang membaca dan menganalisis gambar...";
+    function adjustZoom(delta) {
+        zoomLevel = Math.max(0.5, Math.min(3.0, zoomLevel + delta));
+        document.getElementById("previewImg").style.transform = `scale(${zoomLevel})`;
+    }
 
-    const promptText = SYSTEM_PROMPT + (notes ? `\n\nKonteks tambahan dari pengguna: ${notes}` : "");
+    function resetZoom() {
+        zoomLevel = 1;
+        document.getElementById("previewImg").style.transform = "scale(1)";
+    }
 
-    try {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                contents: [{
-                    parts: [
-                        { text: promptText },
-                        { inline_data: { mime_type: mimeType, data: base64Image } }
-                    ]
-                }]
-            })
-        });
+    function loadSampleData() {
+        document.getElementById("ticker").value = "ASII";
+        document.getElementById("period").value = "Q3 2026 (TTM)";
+        document.getElementById("price").value = 5150;
+        document.getElementById("support").value = 4920;
+        document.getElementById("resistance").value = 5550;
+        document.getElementById("rsi").value = 39.4;
+        document.getElementById("maStatus").value = "Above MA20";
+        document.getElementById("macd").value = "Golden Cross";
+        document.getElementById("candle").value = "Bullish Engulfing / Hammer + Vol";
 
-        const data = await response.json();
-        if (data.error) {
-            outputDiv.innerText = "Error API: " + data.error.message;
-        } else {
-            outputDiv.innerText = data.candidates[0].content.parts[0].text;
+        document.getElementById("mcap").value = 208.5;
+        document.getElementById("per").value = 6.45;
+        document.getElementById("pbv").value = 1.02;
+        document.getElementById("roa").value = 7.8;
+        document.getElementById("roe").value = 15.8;
+        document.getElementById("npm").value = 10.4;
+        document.getElementById("der").value = 0.82;
+        document.getElementById("cr").value = 1.38;
+        document.getElementById("dy").value = 6.8;
+
+        runQuantitativeAnalysis();
+    }
+
+    function resetTerminal() {
+        document.querySelectorAll("input[type='text'], input[type='number']").forEach(i => i.value = "");
+        document.querySelectorAll("select").forEach(s => s.value = "-");
+        document.getElementById("reportPanel").style.display = "none";
+    }
+
+    function drawRadarChart(scores) {
+        const canvas = document.getElementById("radarCanvas");
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width, h = canvas.height;
+        const cx = w / 2, cy = h / 2, radius = 72;
+        ctx.clearRect(0, 0, w, h);
+
+        const labels = ["Profit", "Valuasi", "Solvabilitas", "Dividen", "Teknikal"];
+        const values = [scores.profit, scores.valuation, scores.solvency, scores.dividend, scores.technical];
+        const count = labels.length;
+
+        // Draw grid webs
+        ctx.strokeStyle = "#232734";
+        ctx.lineWidth = 1;
+        for (let level = 1; level <= 4; level++) {
+            const r = (radius / 4) * level;
+            ctx.beginPath();
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+                const x = cx + r * Math.cos(angle);
+                const y = cy + r * Math.sin(angle);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.stroke();
         }
-    } catch (err) {
-        outputDiv.innerText = "Terjadi kesalahan jaringan: " + err.message;
+
+        // Draw axes & labels
+        ctx.fillStyle = "#9ca3af";
+        ctx.font = "10px Inter, sans-serif";
+        ctx.textAlign = "center";
+        for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+            const x = cx + radius * Math.cos(angle);
+            const y = cy + radius * Math.sin(angle);
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+
+            const lx = cx + (radius + 18) * Math.cos(angle);
+            const ly = cy + (radius + 14) * Math.sin(angle) + 3;
+            ctx.fillText(labels[i], lx, ly);
+        }
+
+        // Draw data polygon
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+            const val = Math.max(0.1, Math.min(1, values[i] / 100));
+            const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+            const x = cx + radius * val * Math.cos(angle);
+            const y = cy + radius * val * Math.sin(angle);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(37, 99, 235, 0.28)";
+        ctx.fill();
+        ctx.strokeStyle = "#3b82f6";
+        ctx.lineWidth = 2;
+        ctx.stroke();
     }
-}
+
+    function runQuantitativeAnalysis() {
+        const ticker = (document.getElementById("ticker").value.trim() || "EMITEN").toUpperCase();
+        const period = document.getElementById("period").value.trim() || "Periode Terbaru";
+        const price = parseFloat(document.getElementById("price").value);
+        const support = parseFloat(document.getElementById("support").value);
+        const resistance = parseFloat(document.getElementById("resistance").value);
+
+        const mcap = parseFloat(document.getElementById("mcap").value);
+        const per = parseFloat(document.getElementById("per").value);
+        const pbv = parseFloat(document.getElementById("pbv").value);
+        const roa = parseFloat(document.getElementById("roa").value);
+        const roe = parseFloat(document.getElementById("roe").value);
+        const npm = parseFloat(document.getElementById("npm").value);
+        const der = parseFloat(document.getElementById("der").value);
+        const cr = parseFloat(document.getElementById("cr").value);
+        const dy = parseFloat(document.getElementById("dy").value);
+
+        const rsi = parseFloat(document.getElementById("rsi").value);
+        const maStatus = document.getElementById("maStatus").value;
+        const macd = document.getElementById("macd").value;
+        const candle = document.getElementById("candle").value;
+
+        let rows = [];
+        let profitPts = [], valPts = [], solvPts = [], divPts = [], techPts = [];
+
+        // Market Cap Classification
+        let capTier = "Tidak Diisi";
+        if (!isNaN(mcap)) {
+            if (mcap >= 100) {
+                capTier = "Big Cap / Blue Chip";
+                rows.push(["Market Cap", `Rp ${mcap.toLocaleString('id-ID')} T`, `<span class="pill pill-green">First Liner</span> Likuiditas tinggi, volatilitas lebih terjaga, menjadi incaran institusi.`]);
+            } else if (mcap >= 10) {
+                capTier = "Mid Cap (Second Liner)";
+                rows.push(["Market Cap", `Rp ${mcap.toLocaleString('id-ID')} T`, `<span class="pill pill-amber">Second Liner</span> Ruang pertumbuhan ekspansif dengan likuiditas menengah.`]);
+            } else {
+                capTier = "Small Cap (Third Liner)";
+                rows.push(["Market Cap", `Rp ${mcap.toLocaleString('id-ID')} T`, `<span class="pill pill-rose">Small Cap</span> Fluktuasi harga tinggi, perhatikan likuiditas harian.`]);
+            }
+        } else {
+            rows.push(["Market Cap", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]);
+        }
+
+        // ROA
+        if (!isNaN(roa)) {
+            if (roa >= 7) { profitPts.push(100); rows.push(["ROA", `${roa}%`, `<span class="pill pill-green">Optimal</span> Efisiensi pengelolaan aset di atas standar industri (>7%).`]); }
+            else if (roa >= 3) { profitPts.push(65); rows.push(["ROA", `${roa}%`, `<span class="pill pill-amber">Moderat</span> Produktivitas aset dalam menghasilkan laba cukup stabil.`]); }
+            else { profitPts.push(25); rows.push(["ROA", `${roa}%`, `<span class="pill pill-rose">Rendah</span> Imbal hasil atas total aset tergolong tipis (<3%).`]); }
+        } else { rows.push(["ROA", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // ROE
+        if (!isNaN(roe)) {
+            if (roe >= 15) { profitPts.push(100); rows.push(["ROE", `${roe}%`, `<span class="pill pill-green">Superior</span> Imbal hasil ekuitas pemegang saham sangat kuat (>15%).`]); }
+            else if (roe >= 8) { profitPts.push(65); rows.push(["ROE", `${roe}%`, `<span class="pill pill-amber">Cukup</span> Pengembalian modal berada pada level rata-rata pasar.`]); }
+            else { profitPts.push(25); rows.push(["ROE", `${roe}%`, `<span class="pill pill-rose">Lemah</span> Efisiensi pemanfaatan modal sendiri kurang optimal (<8%).`]); }
+        } else { rows.push(["ROE", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // NPM
+        if (!isNaN(npm)) {
+            if (npm >= 15) { profitPts.push(100); rows.push(["Net Profit Margin", `${npm}%`, `<span class="pill pill-green">Margin Tebal</span> Perusahaan memiliki daya tawar harga dan efisiensi biaya tinggi.`]); }
+            else if (npm >= 5) { profitPts.push(65); rows.push(["Net Profit Margin", `${npm}%`, `<span class="pill pill-amber">Wajar</span> Margin laba bersih sehat sesuai karakter industri umum.`]); }
+            else { profitPts.push(25); rows.push(["Net Profit Margin", `${npm}%`, `<span class="pill pill-rose">Margin Tipis</span> Rentan tergerus kenaikan beban operasional atau bahan baku.`]); }
+        } else { rows.push(["Net Profit Margin", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // PER
+        if (!isNaN(per)) {
+            if (per > 0 && per <= 12) { valPts.push(100); rows.push(["PER (TTM)", `${per}x`, `<span class="pill pill-green">Undervalued</span> Harga saham tergolong murah relatif terhadap laba bersihnya.`]); }
+            else if (per <= 20) { valPts.push(65); rows.push(["PER (TTM)", `${per}x`, `<span class="pill pill-amber">Fair Value</span> Valuasi harga sebanding dengan ekspektasi laba.`]); }
+            else if (per < 0) { valPts.push(10); rows.push(["PER (TTM)", `${per}x`, `<span class="pill pill-rose">Rugi Bersih</span> Emiten membukukan laba negatif pada periode berjalan.`]); }
+            else { valPts.push(30); rows.push(["PER (TTM)", `${per}x`, `<span class="pill pill-rose">Overvalued</span> Valuasi premium (>20x), membutuhkan pertumbuhan laba tinggi.`]); }
+        } else { rows.push(["PER (TTM)", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // PBV
+        if (!isNaN(pbv)) {
+            if (pbv > 0 && pbv <= 1.5) { valPts.push(100); rows.push(["PBV", `${pbv}x`, `<span class="pill pill-green">Diskon / Wajar</span> Diperdagangkan mendekati atau di bawah nilai buku bersih.`]); }
+            else if (pbv <= 3.0) { valPts.push(65); rows.push(["PBV", `${pbv}x`, `<span class="pill pill-amber">Moderat</span> Wajar apabila ditopang oleh ROE di atas 15%.`]); }
+            else { valPts.push(30); rows.push(["PBV", `${pbv}x`, `<span class="pill pill-rose">Premium</span> Harga pasar jauh di atas nilai buku aset bersih perusahaan.`]); }
+        } else { rows.push(["PBV", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // DER
+        if (!isNaN(der)) {
+            if (der <= 0.8) { solvPts.push(100); rows.push(["DER", `${der}x`, `<span class="pill pill-green">Konservatif</span> Total liabilitas lebih kecil dari ekuitas; neraca sangat aman.`]); }
+            else if (der <= 1.5) { solvPts.push(65); rows.push(["DER", `${der}x`, `<span class="pill pill-amber">Terkendali</span> Struktur utang moderat (perhatikan pengecualian sektor perbankan).`]); }
+            else { solvPts.push(25); rows.push(["DER", `${der}x`, `<span class="pill pill-rose">Leverage Tinggi</span> Beban utang lebih besar dari modal; sensitif terhadap suku bunga.`]); }
+        } else { rows.push(["DER", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // Current Ratio
+        if (!isNaN(cr)) {
+            if (cr >= 1.5) { solvPts.push(100); rows.push(["Current Ratio", `${cr}x`, `<span class="pill pill-green">Sangat Likuid</span> Aset lancar mampu menutup kewajiban jangka pendek >1,5 kali.`]); }
+            else if (cr >= 1.0) { solvPts.push(65); rows.push(["Current Ratio", `${cr}x`, `<span class="pill pill-amber">Cukup Likuid</span> Kemampuan bayar utang jangka pendek dalam batas aman.`]); }
+            else { solvPts.push(25); rows.push(["Current Ratio", `${cr}x`, `<span class="pill pill-rose">Ketat</span> Aset lancar lebih kecil dari liabilitas jangka pendek (<1x).`]); }
+        } else { rows.push(["Current Ratio", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // Dividend Yield
+        if (!isNaN(dy)) {
+            if (dy >= 5) { divPts.push(100); rows.push(["Dividend Yield", `${dy}%`, `<span class="pill pill-green">High Yield</span> Imbal hasil dividen di atas rata-rata bunga deposito.`]); }
+            else if (dy >= 2) { divPts.push(65); rows.push(["Dividend Yield", `${dy}%`, `<span class="pill pill-amber">Reguler</span> Pembagian dividen rutin dengan yield moderat.`]); }
+            else { divPts.push(35); rows.push(["Dividend Yield", `${dy}%`, `<span class="pill pill-neutral">Low / Growth</span> Laba lebih banyak ditahan untuk ekspansi bisnis.`]); }
+        } else { rows.push(["Dividend Yield", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // RSI
+        if (!isNaN(rsi)) {
+            if (rsi <= 35) { techPts.push(95); rows.push(["RSI (14)", `${rsi}`, `<span class="pill pill-green">Oversold</span> Area jenuh jual; potensi technical rebound jika didukung volume.`]); }
+            else if (rsi <= 65) { techPts.push(65); rows.push(["RSI (14)", `${rsi}`, `<span class="pill pill-amber">Netral</span> Ruang pergerakan harga masih terbuka seimbang.`]); }
+            else { techPts.push(30); rows.push(["RSI (14)", `${rsi}`, `<span class="pill pill-rose">Overbought</span> Area jenuh beli; rawan aksi ambil untung (profit taking).`]); }
+        } else { rows.push(["RSI (14)", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // MACD
+        if (macd !== "-") {
+            if (macd === "Golden Cross" || macd === "Bullish Momentum") {
+                techPts.push(95);
+                rows.push(["MACD", macd, `<span class="pill pill-green">Bullish</span> Momentum kenaikan harga sedang menguat.`]);
+            } else {
+                techPts.push(25);
+                rows.push(["MACD", macd, `<span class="pill pill-rose">Bearish</span> Tekanan distribusi masih mendominasi pergerakan.`]);
+            }
+        } else { rows.push(["MACD", "-", `<span class="pill pill-neutral">Data Kosong</span> -`]); }
+
+        // MA & Candlestick
+        if (maStatus !== "-") {
+            if (maStatus.includes("Above")) techPts.push(90);
+            else techPts.push(30);
+            rows.push(["Moving Average", maStatus, maStatus.includes("Above") ? `<span class="pill pill-green">Uptrend</span> Harga bertahan di atas rata-rata pergerakan.` : `<span class="pill pill-rose">Downtrend</span> Harga tertahan di bawah garis rata-rata.`]);
+        }
+        if (candle !== "-") {
+            if (candle.includes("Bullish")) techPts.push(95);
+            else if (candle.includes("Doji")) techPts.push(55);
+            else techPts.push(20);
+            rows.push(["Candlestick", candle, candle.includes("Bullish") ? `<span class="pill pill-green">Akumulasi</span> Konfirmasi kekuatan pembeli pada sesi terakhir.` : `<span class="pill pill-amber">Waspada</span> Belum ada konfirmasi pembalikan arah naik yang kuat.`]);
+        }
+
+        // Calculate Pillar Averages
+        const avg = arr => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 50;
+        const scores = {
+            profit: avg(profitPts),
+            valuation: avg(valPts),
+            solvency: avg(solvPts),
+            dividend: avg(divPts),
+            technical: avg(techPts)
+        };
+
+        const activePillars = [];
+        if (profitPts.length) activePillars.push(scores.profit);
+        if (valPts.length) activePillars.push(scores.valuation);
+        if (solvPts.length) activePillars.push(scores.solvency);
+        if (divPts.length) activePillars.push(scores.dividend);
+        if (techPts.length) activePillars.push(scores.technical);
+
+        const compositeScore = activePillars.length ? Math.round(activePillars.reduce((a, b) => a + b, 0) / activePillars.length) : 0;
+
+        // Rating Decision
+        let rating = "HOLD / NEUTRAL";
+        let ratingBg = "var(--amber-bg)";
+        let ratingColor = "var(--amber)";
+        let thesis = "Data fundamental dan teknikal menunjukkan kondisi berimbang. Tunggu konfirmasi penembusan resistance atau koreksi ke area support.";
+
+        if (activePillars.length === 0) {
+            rating = "INSUFFICIENT DATA";
+            ratingBg = "rgba(156, 163, 175, 0.12)";
+            ratingColor = "var(--text-secondary)";
+            thesis = "Masukkan minimal beberapa indikator fundamental atau teknikal untuk menghasilkan kesimpulan kuantitatif.";
+        } else if (compositeScore >= 80) {
+            rating = "STRONG BUY / ACCUMULATE";
+            ratingBg = "var(--emerald-bg)";
+            ratingColor = "var(--emerald)";
+            thesis = "Kombinasi profitabilitas tinggi, valuasi menarik, neraca sehat, dan momentum teknikal positif mendukung akumulasi bertahap.";
+        } else if (compositeScore >= 65) {
+            rating = "ACCUMULATE ON WEAKNESS";
+            ratingBg = "rgba(37, 99, 235, 0.15)";
+            ratingColor = "#60a5fa";
+            thesis = "Kualitas emiten tergolong solid. Strategi optimal adalah melakukan pembelian bertahap di dekat area support untuk meminimalkan risiko.";
+        } else if (compositeScore >= 45) {
+            rating = "WAIT AND SEE / HOLD";
+            ratingBg = "var(--amber-bg)";
+            ratingColor = "var(--amber)";
+            thesis = "Terdapat indikator yang kurang optimal (valuasi premium atau tren teknikal melemah). Disarankan menahan posisi atau menunggu konfirmasi.";
+        } else {
+            rating = "AVOID / REDUCE";
+            ratingBg = "var(--rose-bg)";
+            ratingColor = "var(--rose)";
+            thesis = "Risiko fundamental maupun tekanan teknikal tergolong tinggi. Hindari masuk sebelum terjadi perbaikan kinerja atau struktur tren.";
+        }
+
+        // Derived Quantitative Calculations
+        let epsEst = (!isNaN(price) && !isNaN(per) && per > 0) ? `Rp ${(price / per).toFixed(1)}` : "-";
+        let bvpsEst = (!isNaN(price) && !isNaN(pbv) && pbv > 0) ? `Rp ${Math.round(price / pbv).toLocaleString('id-ID')}` : "-";
+        let grahamNumber = (!isNaN(price) && !isNaN(per) && !isNaN(pbv) && per > 0 && pbv > 0)
+            ? `Rp ${Math.round(Math.sqrt(22.5 * (price / per) * (price / pbv))).toLocaleString('id-ID')}`
+            : "-";
+
+        // KPI Strip Update
+        document.getElementById("reportHeaderTitle").innerText = `EQUITY RESEARCH REPORT — ${ticker} (${period})`;
+        document.getElementById("kpiStrip").innerHTML = `
+            <div class="kpi-card">
+                <div class="kpi-label">Composite Score</div>
+                <div class="kpi-value" style="color:${ratingColor};">${compositeScore}<span style="font-size:12px; color:var(--text-muted);">/100</span></div>
+                <div class="kpi-sub">${capTier}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Est. Nilai Buku (BVPS)</div>
+                <div class="kpi-value">${bvpsEst}</div>
+                <div class="kpi-sub">PBV: ${!isNaN(pbv) ? pbv + 'x' : '-'}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Est. Laba/Saham (EPS)</div>
+                <div class="kpi-value">${epsEst}</div>
+                <div class="kpi-sub">PER: ${!isNaN(per) ? per + 'x' : '-'}</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Graham Fair Value</div>
+                <div class="kpi-value" style="color:#60a5fa;">${grahamNumber}</div>
+                <div class="kpi-sub">Konservatif (22.5x)</div>
+            </div>
+        `;
+
+        // Trade Levels
+        const accZone = (!isNaN(support) && !isNaN(price))
+            ? `Rp ${support.toLocaleString('id-ID')} - ${Math.round((support + price) / 2).toLocaleString('id-ID')}`
+            : (!isNaN(support) ? `Rp ${support.toLocaleString('id-ID')}` : "-");
+        const targetStr = !isNaN(resistance)
+            ? `Rp ${resistance.toLocaleString('id-ID')}` + (!isNaN(price) && price > 0 ? ` (+${(((resistance - price) / price) * 100).toFixed(1)}%)` : "")
+            : "-";
+        const slStr = !isNaN(support)
+            ? `< Rp ${Math.round(support * 0.975).toLocaleString('id-ID')} (-2.5%)`
+            : "-";
+
+        const verdictPanel = document.getElementById("verdictPanel");
+        verdictPanel.style.borderLeftColor = ratingColor;
+        verdictPanel.innerHTML = `
+            <div>
+                <span class="rating-tag" style="background:${ratingBg}; color:${ratingColor};">${rating}</span>
+                <div class="verdict-title">${ticker} — ${period}</div>
+                <p style="font-size: 12.5px; color: var(--text-secondary);">${thesis}</p>
+            </div>
+            <div class="trade-levels">
+                <div class="level-item">
+                    <span>Area Akumulasi</span>
+                    <strong style="color: var(--emerald);">${accZone}</strong>
+                </div>
+                <div class="level-item">
+                    <span>Target Resistance</span>
+                    <strong style="color: #60a5fa;">${targetStr}</strong>
+                </div>
+                <div class="level-item">
+                    <span>Batas Risiko (SL)</span>
+                    <strong style="color: var(--rose);">${slStr}</strong>
+                </div>
+            </div>
+        `;
+
+        // Render Table
+        document.getElementById("metricsTableBody").innerHTML = rows.map(r => `
+            <tr>
+                <td><strong>${r[0]}</strong></td>
+                <td class="mono">${r[1]}</td>
+                <td>${r[2].split("</span>")[0]}</span></td>
+                <td style="color: var(--text-secondary);">${r[2].split("</span> ")[1] || "-"}</td>
+            </tr>
+        `).join("");
+
+        // Quantitative Notes
+        let notesList = [];
+        if (grahamNumber !== "-" && !isNaN(price)) {
+            const gVal = Math.round(Math.sqrt(22.5 * (price / per) * (price / pbv)));
+            const mos = (((gVal - price) / gVal) * 100).toFixed(1);
+            notesList.push(`<strong>Valuasi Benjamin Graham:</strong> Nilai wajar intrinsik konservatif berada di kisaran <strong>${grahamNumber}</strong> (${mos > 0 ? `Margin of Safety +${mos}%` : `Premium ${Math.abs(mos)}% dari harga pasar`}).`);
+        }
+        if (!isNaN(price) && !isNaN(support) && !isNaN(resistance) && price > support && resistance > price) {
+            const reward = resistance - price;
+            const risk = price - (support * 0.975);
+            const rr = (reward / risk).toFixed(2);
+            notesList.push(`<strong>Risk-to-Reward Ratio:</strong> Potensi imbal hasil berbanding risiko adalah <strong>1 : ${rr}</strong> ${rr >= 2 ? "(Ideal secara manajemen risiko > 1:2)" : "(Disarankan menawar di area support untuk rasio R/R lebih baik)"}.`);
+        }
+        notesList.push(`<strong>Catatan Metodologi:</strong> Seluruh indikator yang tidak diisi otomatis diabaikan dari pembobotan skor agar hasil tetap objektif berdasarkan bukti data yang tersedia.`);
+
+        document.getElementById("quantNotes").innerHTML = `
+            <strong style="color: var(--text-primary);">Catatan Kuantitatif & Manajemen Risiko:</strong>
+            <ul>${notesList.map(n => `<li>${n}</li>`).join("")}</ul>
+        `;
+
+        drawRadarChart(scores);
+
+        exportReportText = `EQUITY RESEARCH REPORT: ${ticker} (${period})\nRating: ${rating} (Score: ${compositeScore}/100)\nHarga: ${!isNaN(price) ? 'Rp ' + price.toLocaleString('id-ID') : '-'} | Graham Value: ${grahamNumber}\nArea Akumulasi: ${accZone}\nTarget Resistance: ${targetStr}\nBatas Risiko (SL): ${slStr}`;
+
+        document.getElementById("reportPanel").style.display = "block";
+        document.getElementById("reportPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyExecutiveSummary() {
+        if (!exportReportText) return;
+        navigator.clipboard.writeText(exportReportText);
+        alert("Ringkasan Equity Research berhasil disalin ke clipboard.");
+    }
 </script>
 
 </body>
